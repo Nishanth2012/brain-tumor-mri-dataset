@@ -21,6 +21,14 @@ data.yaml
 
 ## How to use it
 
-If you are training with YOLOv8, just pass `data.yaml` as the data argument. If you want the raw labels, each `.txt` file holds the class id and the bounding box in normalised YOLO format (`class x_center y_center width height`).
+To train a YOLOv8 model on it, point the data argument at `data.yaml`:
 
-I put this together for my brain tumor detection project, where I trained a YOLOv8 model on it.
+```
+yolo task=detect mode=train model=yolov8s.pt data=data.yaml epochs=30 imgsz=640
+```
+
+If you just want the raw labels, each `.txt` file holds the class id and the bounding box in normalised YOLO format (`class x_center y_center width height`).
+
+## Where it is used
+
+I put this together for my brain tumor detection project, where I trained a YOLOv8 model on it. The code and results are here: https://github.com/Nishanth2012/Brain-Tumor-Classification-using-Yolov8
